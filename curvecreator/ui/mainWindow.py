@@ -10,6 +10,7 @@ from PySide6.QtCore import QFile, QIODevice
 
 
 from curvecreator import constant
+from curvecreator import curve
 
 # def get_maya_mainwindow():
 #     """Returns the Maya main window as a QWidget."""
@@ -38,6 +39,7 @@ class MainWindow(QWidget):
         self.ui.setParent(self)
         #resize to default size
         self.resize(900, 900)
+        self.connect_signals()
 
     def resizeEvent(self, event):
         """
@@ -47,8 +49,10 @@ class MainWindow(QWidget):
         self.ui.resize(self.width(), self.height())
     
 
-    # def connect_signals(self):
-        # Connect signals here
+    def connect_signals(self):
+        print("Connecting signals")
+        self.ui.create_curve_btn.clicked.connect(curve.create_curve)
+        self.ui.save_curve_btn.clicked.connect(curve.save_curve)
 
 
 # def open_window():
